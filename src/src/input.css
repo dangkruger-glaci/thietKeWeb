@@ -56,4 +56,13 @@
   .section {
     @apply mx-auto w-full max-w-6xl px-5 py-28;
   }
+  .section-title {
+    @apply text-4xl leading-tight font-extrabold text-ink font-display;
+  }
+  .day_khach_hang_khung {
+    @apply flex flex-wrap items-center justify-center gap-10 py-10 text-muted;
+  }
+  .day_khach_hang_nd {
+    @apply text-lg font-semibold;
+  }
 }
