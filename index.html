@@ -16,26 +16,25 @@
     <a href="#main">bỏ qua nội dung chính</a>
 
     <header
-      id="..."
-      class="sticky top-0 z-40 border-b border-spansparent bg-surface/80 backdrop-blur transition-all duration-200"
+      class="sticky top-0 z-40 border-b border-transparent bg-surface/80 backdrop-blur transition-all duration-200"
     >
-      <nav
-      <a href="./index.html" class="flex item-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">S</span>
-        <span class=" font-display text-xl font-extrabold">SuiSui</span>
-      </a>
-        
-      
-        
+      <nav aria-label="điều hướng chính">
+        <a href="./index.html" class="flex items-center gap-2.5">
+          <span
+            class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white"
+            >S</span
+          >
+          <span class="font-display text-xl font-extrabold">SuiSui</span>
+        </a>
 
-        <ul class="hidden item-center gap-8 text-sm font-medium lg:flex">
+        <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
           <li>
             <a href="#overview-suisui" class="hover:text-brand-600"
               >Giới thiệu nhân vật</a
             >
           </li>
           <li>
-            <a href="#skill-suisui " class="hover:text-brand-600"
+            <a href="#skill-suisui" class="hover:text-brand-600"
               >Kỹ năng chính của Suisui</a
             >
           </li>
@@ -45,7 +44,7 @@
             >
           </li>
           <li>
-            <a href="#build-suisui " class="hover:text-brand-600"
+            <a href="#build-suisui" class="hover:text-brand-600"
               >Xây dựng nhân vật</a
             >
           </li>
@@ -63,7 +62,7 @@
             >
           </li>
           <li>
-            <a href="#cta-heading " class="hover:text-brand-600"
+            <a href="#cta-heading" class="hover:text-brand-600"
               >Link tải game</a
             >
           </li>
@@ -73,15 +72,16 @@
 
     <main id="main">
       <section
-        aria-labelledby="overview-suisui" id="tieu_de"
-        class="mx-auto w-full max-w-6xl px-5 py-28 lg:py-28 grid items-center gap-14 lg:grid-cols-2 lq:gap-16"
+        aria-labelledby="overview-suisui"
+        class="mx-auto w-full max-w-6xl px-5 py-28 lg:py-28 grid items-center gap-14 lg:grid-cols-2 lg:gap-16"
       >
         <div>
-          <p
+          <p class="eyebrow">SuiSui</p>
+          <h1
             id="overview-suisui"
-            class="eyebrow">SuiSui</p>
-          <h1 id="hero-title" class="mt-4 text-4x1 font-extrabold leading-[1.1] sm: text-5xl lq:text-6xl">
-            SuiSui là 1 HEALER riêng dành cho lối chơi NEGATIVE STATUS 
+            class="mt-4 text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl"
+          >
+            SuiSui là 1 HEALER riêng dành cho lối chơi NEGATIVE STATUS
           </h1>
           <ul>
             <li>Nguyên tố: Băng</li>
@@ -93,45 +93,65 @@
           <img src="assets/img/images.jpg" alt="suisui anhr" />
         </div>
       </section>
+      <ul class="day_khach_hang_khung">
+        <li class="day_khach_hang_nd">VISION SOUND</li>
+        <li class="day_khach_hang_nd">Pioneer Podcast</li>
+        <li class="day_khach_hang_nd">Vanguard Sound</li>
+        <li class="day_khach_hang_nd">Starliner Strings</li>
+      </ul>
 
-      <section aria-labelledby="skill-suisui">
-        <h2 id="skill-suisui">Kĩ Năng</h2>
+      <section aria-labelledby="skill-suisui" class="section">
+        <h2 id="skill-suisui" class="section-title">Kĩ Năng</h2>
         <article>
           <h3>sơ bộ về Bộ Kỹ Năng của SuiSui</h3>
           <p>Cơ chế 2 form</p>
-          <h4>Forte 1: Zephyr Stance</h4>
-          <img
-            src="assets/img/for_1.jpg"
-            alt="Biểu tượng Forte 1 - Zephyr Stance"
-          />
-
-          <p>dùng tài nguyên "Cloud Breath" (tối đa 120 điểm)</p>
-          <p>tích lũy 120 điểm với chuỗi BA (BasicAttack) và E (Skill)</p>
-          <video controls>
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 py-10"
+          >
+            <div>
+              <h4>Forte 1: Zephyr Stance</h4>
+              <p>dùng tài nguyên "Cloud Breath" (tối đa 120 điểm)</p>
+              <p>tích lũy 120 điểm với chuỗi BA (BasicAttack) và E (Skill)</p>
+            </div>
+            <div class="flex flex-col gap-4">
+              <img
+                src="assets/img/for_1.jpg"
+                alt="Biểu tượng Forte 1 - Zephyr Stance"
+              />
+              <video controls>
             <source src="assets/img/bafor1.mp4" type="video/mp4" />
           </video>
           <video controls>
             <source src="assets/img/e.mp4" type="video/mp4" />
           </video>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 py-10 ">
+            <div class="lg:order-2">
+          <h4>
+            Forte 2: Drizzle Stance 
+          </h4>
           <p>
             Sau khi đủ 120 điểm thì cường hóa E để vào Forte_2 kết hợp với BA
             tích lũy 3 đốt
           </p>
-          <video controls>
+          <p>dùng "Floral Epistle" (mode thường xuyên sử
+            dụng)</p>
+            <p>tương tự Forte_1 kết hợp với BA mới</p>
+            </div>
+            <div class="lg:order-1 flex flex-col gap-4">
+              <video controls>
             <source src="assets/img/efor2.mp4" type="video/mp4" />
           </video>
-          <h4>
-            Forte 2: Drizzle Stance dùng "Floral Epistle" (mode thường xuyên sử
-            dụng)
-          </h4>
           <img
             src="assets/img/for_2.jpg"
             alt="Biểu tượng Forte 2 - Drizzle Stance"
           />
-          <p>tương tự Forte_1 kết hợp với BA mới</p>
-          <video controls>
+            <video controls>
             <source src="assets/img/bafor2.mp4" type="video/mp4" />
           </video>
+          </div>
         </article>
         <article>
           <h3>Liberation Skill - Ceaseless Landscape</h3>
@@ -145,8 +165,10 @@
           </video>
         </article>
       </section>
-      <section aria-labelledby="resonance-chain-suisui">
-        <h2 id="resonance-chain-suisui">CHuỗi Cộng Hưởng</h2>
+      <section aria-labelledby="resonance-chain-suisui" class="section">
+        <h2 id="resonance-chain-suisui" class="section-title">
+          Chuỗi Cộng Hưởng (RC)
+        </h2>
         <dl>
           <dt>RC1 - Mountains Washed Into Paintings</dt>
           <dd>
@@ -181,8 +203,8 @@
           <dd>Tăng 500% Crit DMG cho Intro Skill và Awakening Spring</dd>
         </dl>
       </section>
-      <section aria-labelledby="build-suisui">
-        <h2 id="build-suisui">Xây Dựng Nhân Vật</h2>
+      <section aria-labelledby="build-suisui" class="section">
+        <h2 id="build-suisui" class="section-title">Xây Dựng Nhân Vật</h2>
 
         <p>
           SuiSui sẽ sử dụng 2 set dành cho Healer game và Đặc Biệt cần có 260%
@@ -242,8 +264,8 @@
           </ul>
         </article>
       </section>
-      <section aria-labelledby="team-suisui">
-        <h2 id="team-suisui">Đội Hình</h2>
+      <section aria-labelledby="team-suisui" class="section">
+        <h2 id="team-suisui" class="section-title">Đội Hình</h2>
         <p>
           SuiSui là 1 Healer riêng cho lối chơi NEGATIVE nhưng để tối ưu sức
           mạnh của cô chỉ có 2 Team
@@ -279,8 +301,8 @@
         </article>
       </section>
 
-      <section aria-labelledby="Rotation-suisui">
-        <h2 id="Rotation-suisui">Combo</h2>
+      <section aria-labelledby="Rotation-suisui" class="section">
+        <h2 id="Rotation-suisui" class="section-title">Combo</h2>
         <article>
           <video controls>
             <source src="assets/img/combo.mp4" type="video/mp4" />
@@ -310,8 +332,8 @@
         </article>
       </section>
 
-      <section aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Các câu hỏi hay gặp!</h2>
+      <section aria-labelledby="faq-heading" class="section">
+        <h2 id="faq-heading" class="section-title">Các câu hỏi hay gặp!</h2>
         <details>
           <summary><h3>SuiSui có đáng đầu tư ROLL không?</h3></summary>
           <p>
@@ -336,8 +358,10 @@
           <p>2.Cần thiết đối với các team NEGATIVE khác!.</p>
         </details>
       </section>
-      <section aria-labelledby="cta-heading">
-        <h2 id="cta-heading">Hãy trải nghiệm vẻ đẹp của SuiSUi</h2>
+      <section aria-labelledby="cta-heading" class="section">
+        <h2 id="cta-heading" class="section-title">
+          Hãy trải nghiệm vẻ đẹp của SuiSUi
+        </h2>
         <p>
           bạn ơi! hãy cùng mình chiềm đắm và vẻ đẹp của những màn combat, màu
           sắc, địa hình, phong cảnh của WutheringWave mang lại nhé!!
