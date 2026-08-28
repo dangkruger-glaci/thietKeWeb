@@ -11,348 +11,459 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./dist/output.css" />
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
   </head>
   <body>
-    <a href="#main">bỏ qua nội dung chính</a>
-
+    <div id="nav-sentinel"></div>
+    <a
+      id="to-top"
+      href="#main"
+      class="fixed bottom-6 right-6 z-50 hidden rounded-full bg-brand-600 px-4 py-3 text-white"
+      aria-label="Lên đầu trang"
+      >↑</a
+    >
+    <a class="skip-link" href="#main">Bỏ qua nội dung chính</a>
     <header
-      id="..."
-      class="sticky top-0 z-40 border-b border-spansparent bg-surface/80 backdrop-blur transition-all duration-200"
+      data-site-header
+      class="sticky top-0 z-40 border-b border-transparent bg-surface/80 backdrop-blur transition-all duration-200"
     >
       <nav
-      <a href="./index.html" class="flex item-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white">S</span>
-        <span class=" font-display text-xl font-extrabold">SuiSui</span>
-      </a>
-        
-      
-        
-
-        <ul class="hidden item-center gap-8 text-sm font-medium lg:flex">
-          <li>
-            <a href="#overview-suisui" class="hover:text-brand-600"
-              >Giới thiệu nhân vật</a
-            >
-          </li>
-          <li>
-            <a href="#skill-suisui " class="hover:text-brand-600"
-              >Kỹ năng chính của Suisui</a
-            >
-          </li>
-          <li>
-            <a href="#resonance-chain-suisui" class="hover:text-brand-600"
-              >Chuỗi cộng hưởng</a
-            >
-          </li>
-          <li>
-            <a href="#build-suisui " class="hover:text-brand-600"
-              >Xây dựng nhân vật</a
-            >
-          </li>
-          <li>
-            <a href="#team-suisui" class="hover:text-brand-600">Đội hình</a>
-          </li>
-          <li>
-            <a href="#Rotation-suisui" class="hover:text-brand-600"
-              >Video minh họa chiến đấu</a
-            >
-          </li>
-          <li>
-            <a href="#faq-heading" class="hover:text-brand-600"
-              >Những câu hỏi thường gặp</a
-            >
-          </li>
-          <li>
-            <a href="#cta-heading " class="hover:text-brand-600"
-              >Link tải game</a
-            >
-          </li>
+        aria-label="Điều hướng chính"
+        class="flex items-center justify-between px-6 py-4"
+      >
+        <a href="./index.html" class="flex items-center gap-2.5"
+          ><span
+            class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-display text-lg font-extrabold text-white"
+            >S</span
+          ><span class="font-display text-xl font-extrabold">SuiSui</span></a
+        >
+        <button
+          type="button"
+          data-nav-toggle
+          class="btn btn-ghost lg:hidden"
+          aria-expanded="false"
+          aria-controls="main-nav-menu"
+          aria-label="Mở menu"
+        >
+          Menu
+        </button>
+        <ul
+          id="main-nav-menu"
+          class="hidden items-center gap-8 text-sm font-medium lg:flex"
+        >
+          <li><a href="#overview-suisui">Giới thiệu nhân vật</a></li>
+          <li><a href="#skill-suisui">Kỹ năng chính</a></li>
+          <li><a href="#resonance-chain-suisui">Chuỗi cộng hưởng</a></li>
+          <li><a href="#build-suisui">Xây dựng</a></li>
+          <li><a href="#team-suisui">Đội hình</a></li>
+          <li><a href="#Rotation-suisui">Combo</a></li>
+          <li><a href="#faq-heading">FAQ</a></li>
+          <li><a href="#cta-heading">Tải game</a></li>
         </ul>
       </nav>
     </header>
-
     <main id="main">
       <section
-        aria-labelledby="overview-suisui" id="tieu_de"
-        class="mx-auto w-full max-w-6xl px-5 py-28 lg:py-28 grid items-center gap-14 lg:grid-cols-2 lq:gap-16"
+        aria-labelledby="overview-suisui"
+        class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16"
       >
         <div>
-          <p
+          <p class="eyebrow">SuiSui</p>
+          <h1
             id="overview-suisui"
-            class="eyebrow">SuiSui</p>
-          <h1 id="hero-title" class="mt-4 text-4x1 font-extrabold leading-[1.1] sm: text-5xl lq:text-6xl">
-            SuiSui là 1 HEALER riêng dành cho lối chơi NEGATIVE STATUS 
+            class="mt-4 text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl"
+          >
+            SuiSui là 1 HEALER riêng dành cho lối chơi NEGATIVE STATUS
           </h1>
-          <ul>
+          <ul class="mt-6 space-y-2">
             <li>Nguyên tố: Băng</li>
             <li>Vũ khí: Rectifier</li>
             <li>Vai trò: Healer cho NEGATIVE</li>
           </ul>
         </div>
-        <div>
-          <img src="assets/img/images.jpg" alt="suisui anhr" />
-        </div>
+        <img src="assets/img/images.jpg" alt="Suisui" />
       </section>
-
-      <section aria-labelledby="skill-suisui">
-        <h2 id="skill-suisui">Kĩ Năng</h2>
-        <article>
-          <h3>sơ bộ về Bộ Kỹ Năng của SuiSui</h3>
-          <p>Cơ chế 2 form</p>
-          <h4>Forte 1: Zephyr Stance</h4>
-          <img
-            src="assets/img/for_1.jpg"
-            alt="Biểu tượng Forte 1 - Zephyr Stance"
-          />
-
-          <p>dùng tài nguyên "Cloud Breath" (tối đa 120 điểm)</p>
-          <p>tích lũy 120 điểm với chuỗi BA (BasicAttack) và E (Skill)</p>
-          <video controls>
-            <source src="assets/img/bafor1.mp4" type="video/mp4" />
-          </video>
-          <video controls>
-            <source src="assets/img/e.mp4" type="video/mp4" />
-          </video>
-          <p>
-            Sau khi đủ 120 điểm thì cường hóa E để vào Forte_2 kết hợp với BA
-            tích lũy 3 đốt
-          </p>
-          <video controls>
-            <source src="assets/img/efor2.mp4" type="video/mp4" />
-          </video>
-          <h4>
-            Forte 2: Drizzle Stance dùng "Floral Epistle" (mode thường xuyên sử
-            dụng)
-          </h4>
-          <img
-            src="assets/img/for_2.jpg"
-            alt="Biểu tượng Forte 2 - Drizzle Stance"
-          />
-          <p>tương tự Forte_1 kết hợp với BA mới</p>
-          <video controls>
-            <source src="assets/img/bafor2.mp4" type="video/mp4" />
-          </video>
+      <ul class="day_khach_hang_khung">
+        <li class="day_khach_hang_nd">VISION SOUND</li>
+        <li class="day_khach_hang_nd">Pioneer Podcast</li>
+        <li class="day_khach_hang_nd">Vanguard Sound</li>
+        <li class="day_khach_hang_nd">Starliner Strings</li>
+      </ul>
+      <section aria-labelledby="skill-suisui" class="section">
+        <p class="eyebrow">Kỹ năng</p>
+        <h2 id="skill-suisui" class="section-title">Kĩ Năng</h2>
+        <article data-reveal class="card mt-8">
+          <h3 class="text-xl font-bold">Sơ bộ về Bộ Kỹ Năng của SuiSui</h3>
+          <p class="mt-4">Cơ chế 2 form</p>
+          <div class="mt-8 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h4 class="text-xl font-bold">Forte 1: Zephyr Stance</h4>
+              <p class="mt-3">
+                dùng tài nguyên "Cloud Breath" (tối đa 120 điểm)
+              </p>
+              <p>tích lũy 120 điểm với chuỗi BA và E</p>
+            </div>
+            <div class="flex flex-col gap-4">
+              <img src="assets/img/for_1.jpg" alt="Biểu tượng Forte 1" />
+              <div
+                class="media-placeholder"
+                role="img"
+                aria-label="Khu vực video minh họa"
+              >
+                Video minh họa
+              </div>
+              <div
+                class="media-placeholder"
+                role="img"
+                aria-label="Khu vực video minh họa"
+              >
+                Video minh họa
+              </div>
+            </div>
+          </div>
+          <div class="mt-10 grid gap-10 lg:grid-cols-2">
+            <div class="lg:order-2">
+              <h4 class="text-xl font-bold">Forte 2: Drizzle Stance</h4>
+              <p class="mt-3">
+                Sau khi đủ 120 điểm thì cường hóa E để vào Forte_2 kết hợp với
+                BA.
+              </p>
+              <p>dùng "Floral Epistle"</p>
+            </div>
+            <div class="flex flex-col gap-4 lg:order-1">
+              <div
+                class="media-placeholder"
+                role="img"
+                aria-label="Khu vực video minh họa"
+              >
+                Video minh họa
+              </div>
+              <img src="assets/img/for_2.jpg" alt="Biểu tượng Forte 2" />
+              <div
+                class="media-placeholder"
+                role="img"
+                aria-label="Khu vực video minh họa"
+              >
+                Video minh họa
+              </div>
+            </div>
+          </div>
         </article>
-        <article>
-          <h3>Liberation Skill - Ceaseless Landscape</h3>
-          <p>
+        <article data-reveal class="card mt-8">
+          <h3 class="text-xl font-bold">
+            Liberation Skill - Ceaseless Landscape
+          </h3>
+          <p class="mt-4">
             "Ceaseless Landscape" vừa nâng giới hạn stack debuff nguyên tố trên
-            địch, vừa buff sát thương toàn đội scale theo Energy Recharge (ER)
-            của cô
+            địch, vừa buff sát thương toàn đội scale theo Energy Recharge (ER).
           </p>
-          <video controls>
-            <source src="assets/img/R.mp4" type="video/mp4" />
-          </video>
+          <div
+            class="media-placeholder"
+            role="img"
+            aria-label="Khu vực video minh họa"
+          >
+            Video minh họa
+          </div>
         </article>
       </section>
-      <section aria-labelledby="resonance-chain-suisui">
-        <h2 id="resonance-chain-suisui">CHuỗi Cộng Hưởng</h2>
-        <dl>
-          <dt>RC1 - Mountains Washed Into Paintings</dt>
-          <dd>
-            Kéo dài Ceaseless Landscape lên 30 giây, miễn nhiễm ngắt quãng khi
-            dùng Cleansing Rain
-          </dd>
-
-          <dt>RC2 - Clouds Pour Like Molten Gold</dt>
-          <dd>
-            Toàn đội trong Ceaseless Landscape nhận 50% Crit DMG trong 30s sau
-            khi gây Negative Status hoặc tiêu thụ stack Havoc Bane — sequence
-            mạnh nhất của cô
-          </dd>
-
-          <dt>RC3 - Sparse Curtains Invite Evening Glow</dt>
-          <dd>
-            Giúp rotation mượt hơn: skill Drizzle cho hiệu ứng Kingfisher, kích
-            Basic Attack Stage 4 tức thì, hồi 20 Concerto Energy + 350 Floral
-            Epistle
-          </dd>
-
-          <dt>RC4 - Autumn Mountains in Choir Sing</dt>
-          <dd>Tăng 50% lượng hồi máu từ Enrichment và Spring's Birth</dd>
-
-          <dt>RC5 - I Long To Ride The Eastern Wind</dt>
-          <dd>
-            Tăng hệ số sát thương cá nhân (Basic/Heavy Attack Drizzle Stance
-            +100%)
-          </dd>
-
-          <dt>RC6 - Staying True To This Splendid Realm</dt>
-          <dd>Tăng 500% Crit DMG cho Intro Skill và Awakening Spring</dd>
+      <section aria-labelledby="resonance-chain-suisui" class="section">
+        <p class="eyebrow">Resonance Chain</p>
+        <h2 id="resonance-chain-suisui" class="section-title">
+          Chuỗi Cộng Hưởng (RC)
+        </h2>
+        <dl class="mt-8 grid gap-4">
+          <div class="card">
+            <dt class="font-bold">RC1 - Mountains Washed Into Paintings</dt>
+            <dd class="mt-2">Kéo dài Ceaseless Landscape lên 30 giây.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-bold">RC2 - Clouds Pour Like Molten Gold</dt>
+            <dd class="mt-2">Toàn đội nhận 50% Crit DMG trong 30s.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-bold">RC3 - Sparse Curtains Invite Evening Glow</dt>
+            <dd class="mt-2">Giúp rotation mượt hơn.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-bold">RC4 - Autumn Mountains in Choir Sing</dt>
+            <dd class="mt-2">Tăng 50% lượng hồi máu.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-bold">RC5 - I Long To Ride The Eastern Wind</dt>
+            <dd class="mt-2">Tăng hệ số sát thương cá nhân.</dd>
+          </div>
+          <div class="card">
+            <dt class="font-bold">RC6 - Staying True To This Splendid Realm</dt>
+            <dd class="mt-2">Tăng Crit DMG.</dd>
+          </div>
         </dl>
       </section>
-      <section aria-labelledby="build-suisui">
-        <h2 id="build-suisui">Xây Dựng Nhân Vật</h2>
-
-        <p>
-          SuiSui sẽ sử dụng 2 set dành cho Healer game và Đặc Biệt cần có 260%
-          ER
+      <section aria-labelledby="build-suisui" class="section">
+        <p class="eyebrow">Build</p>
+        <h2 id="build-suisui" class="section-title">Xây Dựng Nhân Vật</h2>
+        <p class="mt-4">SuiSui cần khoảng 260% ER.</p>
+        <div class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <article data-reveal class="card">
+            <h3 class="text-xl font-bold">Song of Feathered Trace</h3>
+            <img class="mt-5" src="assets/img/logo_ech.png" alt="Logo set" />
+            <ul class="mt-5 list-disc space-y-2 pl-5">
+              <li>Tăng Energy Regen.</li>
+              <li>Hiệu ứng Feather theo nguyên tố.</li>
+            </ul>
+            <img class="mt-5" src="assets/img/echo.png" alt="Các echo" />
+          </article>
+          <article data-reveal class="card">
+            <h3 class="text-xl font-bold">Rejuvenating Glow</h3>
+            <img class="mt-5" src="assets/img/images.jpg" alt="Logo set" />
+            <ul class="mt-5 list-disc space-y-2 pl-5">
+              <li>Tăng lượng hồi máu.</li>
+              <li>Hồi máu giúp tăng ATK.</li>
+            </ul>
+            <img class="mt-5" src="assets/img/image-39-8.webp" alt="Các echo" />
+          </article>
+          <article id="weapon-tabs" class="card">
+            <h3 class="text-xl font-bold">Vũ khí Nên Sử Dụng</h3>
+            <p class="mt-4">Loại: Rectifier</p>
+            <div
+              class="mt-6 flex gap-2"
+              role="tablist"
+              aria-label="Danh sách vũ khí"
+            >
+              <button
+                class="btn btn-primary"
+                type="button"
+                role="tab"
+                id="weapon-tab-1"
+                aria-controls="weapon-panel-1"
+                aria-selected="true"
+                tabindex="0"
+                data-weapon-tab="0"
+              >
+                Variation</button
+              ><button
+                class="btn btn-ghost"
+                type="button"
+                role="tab"
+                id="weapon-tab-2"
+                aria-controls="weapon-panel-2"
+                aria-selected="false"
+                tabindex="-1"
+                data-weapon-tab="1"
+              >
+                Shore
+              </button>
+            </div>
+            <div class="mt-6">
+              <section
+                id="weapon-panel-1"
+                role="tabpanel"
+                aria-labelledby="weapon-tab-1"
+                data-weapon-panel="0"
+              >
+                <img src="assets/img/variation.png" alt="Vũ khí Variation" />
+                <h4 class="mt-4 font-bold">Variation</h4>
+              </section>
+              <section
+                id="weapon-panel-2"
+                role="tabpanel"
+                aria-labelledby="weapon-tab-2"
+                data-weapon-panel="1"
+                hidden
+              >
+                <img src="assets/img/sig_shore.png" alt="Vũ khí Shore" />
+                <h4 class="mt-4 font-bold">Signature Weapon</h4>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="team-suisui" class="section">
+        <p class="eyebrow">Team</p>
+        <h2 id="team-suisui" class="section-title">Đội Hình</h2>
+        <p class="mt-4">Có 2 team được đề xuất.</p>
+        <div class="mt-8 grid gap-10 sm:grid-cols-2">
+          <article data-reveal class="card">
+            <h3 class="text-xl font-bold">Glacio Chafe team</h3>
+            <ul class="mt-5 space-y-5">
+              <li>
+                <img src="assets/img/hiyuki.png" alt="Hiyuki" /><strong
+                  >Hiyuki</strong
+                >
+              </li>
+              <li>
+                <img src="assets/img/lucilla_logo.png" alt="Lucilla" /><strong
+                  >Lucilla</strong
+                >
+              </li>
+            </ul>
+          </article>
+          <article data-reveal class="card">
+            <h3 class="text-xl font-bold">Havoc Bane team</h3>
+            <ul class="mt-5 space-y-5">
+              <li>
+                <img
+                  src="assets/img/xuangling_logo.png"
+                  alt="Xuanling"
+                /><strong>Xuanling</strong>
+              </li>
+              <li>
+                <img src="assets/img/chisa_logo.png" alt="Chisa" /><strong
+                  >Chisa</strong
+                >
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="Rotation-suisui" class="section">
+        <p class="eyebrow">Combat</p>
+        <h2 id="Rotation-suisui" class="section-title">Combo</h2>
+        <article data-reveal class="card mt-8">
+          <div
+            class="media-placeholder"
+            role="img"
+            aria-label="Khu vực video minh họa"
+          >
+            Video minh họa
+          </div>
+        </article>
+      </section>
+      <section aria-labelledby="reviews-heading" class="section">
+        <p class="eyebrow">Cảm nhận</p>
+        <h2 id="reviews-heading" class="section-title">Người chơi nói gì?</h2>
+        <div
+          data-slider
+          class="slider mt-8"
+          aria-roledescription="carousel"
+          aria-label="Cảm nhận người chơi"
+        >
+          <div class="slider-window">
+            <div data-slider-track class="slider-track">
+              <article data-slide class="slider-slide card">
+                <p class="text-xl font-bold">
+                  “Hướng dẫn rõ ràng, xem combo rất nhanh.”
+                </p>
+                <p class="mt-4 text-muted">— Người chơi SuiSui #1</p>
+              </article>
+              <article data-slide class="slider-slide card">
+                <p class="text-xl font-bold">
+                  “Phần build giúp mình chọn Echo và vũ khí dễ hơn.”
+                </p>
+                <p class="mt-4 text-muted">— Người chơi SuiSui #2</p>
+              </article>
+              <article data-slide class="slider-slide card">
+                <p class="text-xl font-bold">
+                  “FAQ ngắn gọn, đúng thứ mình cần trước khi roll.”
+                </p>
+                <p class="mt-4 text-muted">— Người chơi SuiSui #3</p>
+              </article>
+            </div>
+          </div>
+          <div class="slider-controls mt-5">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              data-slider-prev
+              aria-label="Cảm nhận trước"
+            >
+              ←
+            </button>
+            <div
+              data-slider-dots
+              class="slider-dots"
+              aria-label="Chọn cảm nhận"
+            ></div>
+            <button
+              type="button"
+              class="btn btn-ghost"
+              data-slider-next
+              aria-label="Cảm nhận tiếp theo"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="faq" aria-labelledby="faq-heading" class="section">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-heading" class="section-title">Các câu hỏi hay gặp!</h2>
+        <div class="mt-8 grid gap-4">
+          <article class="card">
+            <button
+              type="button"
+              class="w-full text-left font-bold"
+              data-faq-trigger
+              aria-expanded="false"
+              aria-controls="faq-panel-1"
+            >
+              SuiSui có đáng đầu tư ROLL không?
+            </button>
+            <div id="faq-panel-1" class="mt-3 hidden" data-faq-panel>
+              Tùy tình hình account và team của bạn.
+            </div>
+          </article>
+          <article class="card">
+            <button
+              type="button"
+              class="w-full text-left font-bold"
+              data-faq-trigger
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+            >
+              SuiSui có nên đầu tư Signature Weapon?
+            </button>
+            <div id="faq-panel-2" class="mt-3 hidden" data-faq-panel>
+              Không bắt buộc, ưu tiên đủ ER.
+            </div>
+          </article>
+          <article class="card">
+            <button
+              type="button"
+              class="w-full text-left font-bold"
+              data-faq-trigger
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+            >
+              SuiSui có nên đầu tư RC1?
+            </button>
+            <div id="faq-panel-3" class="mt-3 hidden" data-faq-panel>
+              Không bắt buộc với hai team đề xuất.
+            </div>
+          </article>
+        </div>
+      </section>
+      <section aria-labelledby="cta-heading" class="section">
+        <p class="eyebrow">Wuthering Waves</p>
+        <h2 id="cta-heading" class="section-title">
+          Hãy trải nghiệm vẻ đẹp của SuiSui
+        </h2>
+        <p class="mt-4">
+          Hãy cùng mình chìm đắm vào vẻ đẹp của những màn combat.
         </p>
-        <article>
-          <h3>1.Echo set: Song of Feathered Trace (bộ ưu tiên với 260% ER)</h3>
-          <img src="assets/img/logo_ech.png" alt="logo set" />
-          <ul>
-            <li>
-              2 mảnh (2-Piece Set): Tăng 10% Energy Regen (Hồi năng lượng).
-            </li>
-            <li>
-              5 mảnh (5-Piece Set): Tùy thuộc vào hiệu ứng nguyên tố kích hoạt
-              trên kẻ địch:Khi gây hiệu ứng Havoc Bane: Nhận Xuanling's Feather,
-              giúp tăng 20% Crit. Rate (Tỷ lệ bạo kích) và 35% Heavy Attack DMG
-              Bonus (Sát thương trọng kích) cho nhân vật trang bị trong 15 giây.
-            </li>
-            <li>
-              Khi gây hiệu ứng Glacio Chafe: Nhận Chongming's Feather, giúp tăng
-              chỉ số ATK (Tấn công) cho toàn bộ thành viên trong đội dựa trên
-              0.1% lượng Energy Regen của nhân vật trang bị (tối đa lên tới 25%)
-              trong 10 giây.
-            </li>
-          </ul>
-          <img src="assets/img/echo.png" alt="ảnh toàn bộ các echo trong set" />
-        </article>
-        <article>
-          <h3>2.Echo set: Rejuvenating Glow</h3>
-          <img src="assets/img/images.jpg" alt="logo set" />
-          <ul>
-            <li>2 mảnh(2-piece set): Tăng lượng Heal/Hồi máu tạo ra.</li>
-            <li>
-              4 mảnh(4-piece set): Khi nhân vật sử dụng kỹ năng hồi máu cho đồng
-              đội, sẽ tăng chỉ số ATK (tấn công) cho toàn đội trong một khoảng
-              thời gian ngắn.
-            </li>
-          </ul>
-          <img src="assets/img/image-39-8.webp" alt="toàn bộ echo trong set" />
-        </article>
-        <article>
-          <h3>Vũ khí Nên Sử Dụng</h3>
-          <p>loại vũ khí: Rectifier</p>
-          <p>đề xuất vũ khí tăng ER(hiệu suất hồi năng lượng) tổng 260% :</p>
-          <ul>
-            <li>
-              <img src="assets/img/variation.png" alt="vũ khí tiết kiệm nhất" />
-              <p>recommend cho player</p>
-            </li>
-            <li>
-              <img
-                src="assets/img/sig_shore.png"
-                alt="vũ khí nên dùng 'nếu có'"
-              />
-              <p>Ai có thì xài không thì thôi</p>
-            </li>
-          </ul>
-        </article>
-      </section>
-      <section aria-labelledby="team-suisui">
-        <h2 id="team-suisui">Đội Hình</h2>
-        <p>
-          SuiSui là 1 Healer riêng cho lối chơi NEGATIVE nhưng để tối ưu sức
-          mạnh của cô chỉ có 2 Team
-        </p>
-        <article>
-          <h3>1.Glacio Chafe team:</h3>
-          <ul>
-            <li>
-              <img src="assets/img/hiyuki.png" alt="main-damage-dealer" />
-              <strong> Hiyuki (main dmg dealer)</strong>
-            </li>
-            <li>
-              <img src="assets/img/lucilla_logo.png" alt="sp-dps" />
-              <strong> lucilla (hybrid, sp dps)</strong>
-            </li>
-          </ul>
-        </article>
-        <article>
-          <h3>2.Havoc Bane team:</h3>
-          <ul>
-            <li>
-              <img
-                src="assets/img/xuangling_logo.png"
-                alt="main-damage-dealer"
-              />
-              <strong> Yangyang: xuangling (main dmg dealer)</strong>
-            </li>
-            <li>
-              <img src="assets/img/chisa_logo.png" alt="sp-dps" />
-              <strong> Chisa (hybrid, sp-dps)</strong>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section aria-labelledby="Rotation-suisui">
-        <h2 id="Rotation-suisui">Combo</h2>
-        <article>
-          <video controls>
-            <source src="assets/img/combo.mp4" type="video/mp4" />
-          </video>
-          <ul>
-            <li>
-              <img src="assets/img/BA_1.png" alt="basic-attack_1" />
-              <span class="sr-only">Basic Attack 1</span>
-            </li>
-            <li>
-              <img src="assets/img/E.png" alt="resonance skill" />
-              <span class="sr-only">resonance skill 1</span>
-            </li>
-            <li>
-              <img src="assets/img/E_2.png" alt="resonance skill 2" />
-              <span class="sr-only"> enchean resonance skill </span>
-            </li>
-            <li>
-              <img src="assets/img/BA_2.png" alt="basic-attack_2" />
-              <span class="sr-only">Basic Attack 2</span>
-            </li>
-            <li>
-              <img src="assets/img/R.png" alt="Liberation" />
-              <span class="sr-only"> Liberation skill</span>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Các câu hỏi hay gặp!</h2>
-        <details>
-          <summary><h3>SuiSui có đáng đầu tư ROLL không?</h3></summary>
-          <p>
-            Tùy vào tình hành account của bạn SuiSui sẽ tốt cho ACC khi bạn có
-            Hiyuki(Glacio Chafe) và Xuanling(Havoc Bane)
-          </p>
-        </details>
-        <details>
-          <summary>
-            <h3>SuiSui có nên đầu tư Trấn (Signature Weapon) ?</h3>
-          </summary>
-          <p>
-            Không bắt buộc nhé! - SuiSui là 1 healer nên chỉ cần vũ khí nạp đủ
-            260% ER là được.
-          </p>
-        </details>
-        <details>
-          <summary>
-            <h3>SuiSui có nên đầu tư RC1 (resonance chain) ?</h3>
-          </summary>
-          <p>1.Không cần thiết với 2 Team được đề xuất!.</p>
-          <p>2.Cần thiết đối với các team NEGATIVE khác!.</p>
-        </details>
-      </section>
-      <section aria-labelledby="cta-heading">
-        <h2 id="cta-heading">Hãy trải nghiệm vẻ đẹp của SuiSUi</h2>
-        <p>
-          bạn ơi! hãy cùng mình chiềm đắm và vẻ đẹp của những màn combat, màu
-          sắc, địa hình, phong cảnh của WutheringWave mang lại nhé!!
-        </p>
-        <a href="https://wutheringwaves.kurogames.com/en/main">tải ngay</a>
+        <a
+          class="btn btn-primary mt-6"
+          href="https://wutheringwaves.kurogames.com/en/main"
+          >Tải ngay</a
+        >
       </section>
     </main>
-    <footer>
+    <footer
+      class="section grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
+    >
       <nav aria-label="Liên kết nội dung">
         <ul>
           <li><a href="#skill-suisui">Kỹ năng</a></li>
           <li><a href="#build-suisui">Build</a></li>
         </ul>
       </nav>
-
       <nav aria-label="Liên kết cộng đồng">
         <ul>
           <li>
@@ -365,8 +476,22 @@
           </li>
         </ul>
       </nav>
-
-      <p>&copy; 2026 Trang hướng dẫn Suisui.</p>
+      <div>
+        <a class="btn btn-ghost" href="./pricing.html">Bảng giá</a
+        ><a class="btn btn-ghost" href="./contact.html">Liên hệ</a>
+      </div>
+      <div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-ghost"
+          aria-pressed="false"
+        >
+          Dark mode
+        </button>
+        <p class="mt-4">&copy; 2026 Trang hướng dẫn Suisui.</p>
+      </div>
     </footer>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

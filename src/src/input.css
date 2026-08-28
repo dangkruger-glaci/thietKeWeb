@@ -1,40 +1,29 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   --color-brand-50: #fcf9ee;
   --color-brand-100: #f5ecd0;
   --color-brand-500: #ce8e32;
-  --color-brand-600: #b66f29; /* vàng kem - trang phục */
+  --color-brand-600: #b66f29;
   --color-brand-700: #985225;
-
   --color-accent-300: #dfae92;
   --color-accent-400: #d18666;
   --color-accent-500: #c76948;
-
-  --color-element: #2c4a6e; /* xanh băng - riêng cho icon nguyên tố Glacio */
-
+  --color-element: #2c4a6e;
   --color-ink: #241f1a;
-  --color-ink-invert: #f5f1ea; /* chữ sáng dùng trên nền tối */
-
-  --color-muted: #6b6355; /* xám ấm */
-  --color-muted-invert: #a89f8f; /* xám nhạt hơn, dùng trên nền tối */
-
+  --color-ink-invert: #f5f1ea;
+  --color-muted: #6b6355;
+  --color-muted-invert: #a89f8f;
   --color-surface: #fbf8f2;
-  --color-surface-alt: #f0e9d8; /* nền phụ, đậm hơn 1 chút để phân biệt card */
-  --color-surface-dark: #241f1a; /* nền chính khi bật dark mode */
-  --color-surface-dark-alt: #322b23; /* nền phụ khi bật dark mode */
-
-  --color-line: #ece4d4; /* viền, hợp tông kem */
-  --color-line-invert: #4a4237; /* viền dùng trên nền tối */
-
+  --color-surface-alt: #f0e9d8;
+  --color-surface-dark: #241f1a;
+  --color-surface-dark-alt: #322b23;
+  --color-line: #ece4d4;
+  --color-line-invert: #4a4237;
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-
   --radius-card: 0.875rem;
-  --radius-pill: 999px;
 }
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -43,17 +32,76 @@
   body {
     @apply bg-surface text-ink font-body antialiased;
   }
-  h1,
-  h2,
-  h3 {
-    @apply font-display tracking-tight;
+  html.dark body {
+    @apply bg-surface-dark text-ink-invert;
+  }
+  html.dark .text-ink {
+    @apply text-ink-invert;
+  }
+  html.dark .text-muted {
+    @apply text-muted-invert;
+  }
+  html.dark header {
+    background: color-mix(in srgb, var(--color-surface-dark) 88%, transparent);
+    border-color: var(--color-line-invert);
+  }
+  html.dark .border-line {
+    border-color: var(--color-line-invert);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 3px;
   }
 }
 @layer components {
-  .eyebrow {
-    @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
-  }
   .section {
-    @apply mx-auto w-full max-w-6xl px-5 py-28;
+    @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-28;
+  }
+  .section-title {
+    @apply font-display text-4xl font-extrabold leading-tight text-ink;
+  }
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[.18em] text-brand-600;
+  }
+  .card {
+    @apply rounded-card border border-line bg-surface p-6 dark:border-line-invert dark:bg-surface-dark-alt;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg border px-4 py-2 font-semibold transition-all duration-200;
+  }
+  .btn-primary {
+    @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-ghost {
+    @apply border-line bg-transparent hover:text-brand-600 dark:border-line-invert;
+  }
+  .badge {
+    @apply inline-flex rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-700;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+  .field-input {
+    @apply w-full rounded-lg border border-line bg-surface px-4 py-3 outline-none focus:border-brand-600 dark:border-line-invert dark:bg-surface-dark-alt;
+  }
+  .field-error {
+    @apply mt-1 text-sm text-red-600;
+  }
+  .day_khach_hang_khung {
+    @apply flex flex-wrap items-center justify-center gap-10 py-10 text-muted;
+  }
+  .day_khach_hang_nd {
+    @apply text-lg font-semibold;
+  }
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-50 rounded-lg bg-brand-600 px-4 py-3 text-white;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
